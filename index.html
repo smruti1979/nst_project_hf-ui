@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artistic Style Transfer</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      @font-face {
+        font-family: "Averta";
+        src: url("fonts/Averta.woff2") format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap"
+      rel="stylesheet"
+	  
+    />
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <!-- GRID OVERLAY -->
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <!-- NAV -->
+    <nav class="nav">
+      <div class="nav-logo">
+        <span class="logo-bracket">(ARTISTIC STYLE TRANSFER</span><span
+          class="logo-bracket"
+          >)</span
+        >
+      </div>
+      <div class="nav-links">
+        <a href="#visuals" onclick="pauseDemoVideo()">Gallery</a>
+        <a href="#demo" onclick="playDemoVideo()">Demo</a>
+        <a href="#contact" onclick="pauseDemoVideo()">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        <span>AI-POWERED · STYLE · TRANSFER</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line-one">ARTISTIC</span>
+        <span class="line-two">STYLE<br />TRANSFER</span>
+		<span class="line-one">(Redefine Reality with AI-Powered Artistry)</span>
+      </h1>
+
+      <p class="hero-sub">
+        You will get a stylised image within millisecs.<br />
+        you pass a content image and a style image to the tool.
+        The tool strips the original textures from the content image 
+		and instantly recolours and re-textures its layout using the 
+		statistical footprint of the style image. This entire process 
+		happens on the fly with in millisecs.
+      </p>
+
+      <div class="hero-cta-row">
+        <a
+          href="https://huggingface.co/spaces/Smruti1979/adain-style-transfer"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+          id="cta-button"
+        >
+          <span>TRANSFER STYLE </span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M3 8H13M13 8L9 4M13 8L9 12"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+        <a href="#demo-video" class="btn-ghost" onclick="playDemoVideo()">WATCH DEMO ↓</a>
+      </div>
+
+      <!-- Live metrics strip -->
+      <div class="metrics-strip">
+        <div class="metric">
+          <span class="metric-val">20<span class="unit">ms</span></span>
+          <span class="metric-label">Avg Latency</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric">
+          <span class="metric-val">Excellent<span class="unit">.</span></span>
+          <span class="metric-label">Real-Time Visibility</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric">
+          <span class="metric-val">Commendable<span class="unit">.</span></span>
+          <span class="metric-label">Style transfer</span>
+        </div>
+      </div>
+    </section>
+
+<!-- VISUAL SECTION -->
+<section class="container examples-section fade-in-up" id="visuals">
+     <div class="section-header center-header">
+        <span class="section-tag">!! GALLERY !!</span>
+        <h2 class="section-title">See <br /><em>What’s Possible</em></h2>
+      </div>
+    <div class="card">
+        <div class="card-header text-center py-3" style="font-size: 24px;">Examples</div>
+        <div class="card-body">
+            <p class="text-center text-muted mb-4">Each example shows the content image, the style below it, and the final output beside them.</p>
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="example-flow">
+                        <div class="example-inputs">
+                            <div>
+                                <div class="example-role text-center">Content Image</div>
+                                <img src="examples/avril.jpg" alt="avril Content" class="example-image">
+                            </div>
+                            <div>
+                                <div class="example-role text-center">Style Image</div>
+                                <img src="examples/sketch.png" alt="Sketch Style" class="example-image">
+                            </div>
+                        </div>
+                        <div class="example-arrow">-&gt;</div>
+                        <div class="example-output">
+                            <div class="example-role text-center">Output</div>
+                            <img src="examples/stylized_avril.jpg" alt="Brad Pitt Sketch Result" class="example-image">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="example-flow">
+                        <div class="example-inputs">
+                            <div>
+                                <div class="example-role text-center">Content Image</div>
+                                <img src="examples/brad_pitt.jpg" alt="Brad Pitt Content" class="example-image">
+                            </div>
+                            <div>
+                                <div class="example-role text-center">Style Image</div>
+                                <img src="examples/la_muse.jpg" alt="la la_muse Style" class="example-image">
+                            </div>
+                        </div>
+                        <div class="example-arrow">-&gt;</div>
+                        <div class="example-output">
+                            <div class="example-role text-center">Output</div>
+                            <img src="examples/stylized_bradpitt.jpg" alt="Brad Pitt la_muse Result" class="example-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEMO SECTION -->
+    <section class="demo" id="demo">
+      <div class="section-header center-header">
+        <span class="section-tag">!! DEMO !!</span>
+        <h2 class="section-title">Take a Quick <br /><em>Tour</em></h2>
+        <p class="section-desc">
+          Learn AI-POWERED STYLE TRANSFER generating various Stylized images as per input Content and Style images.
+        </p>
+      </div>
+
+      <div class="video-wrapper" id="demo-video">
+        <div class="video-glow"></div>
+        <div class="video-container">
+          <div class="video-corner tl"></div>
+          <div class="video-corner tr"></div>
+          <div class="video-corner bl"></div>
+          <div class="video-corner br"></div>
+          <div class="video-status">
+            <span class="dot pulse-dot"></span>
+            <span>DEMO</span>
+          </div>
+           <!-- <video src="videos/Gym_trainer_demo.mp4" controls playsinline></video>  -->
+			<video id="gymDemoVideo" style="width: 100%; height: 100%; object-fit: cover;" controls>
+            <source src="videos/nst.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+      <!-- feature callouts below video -->
+      <div class="feature-row">
+         <div class="feature">
+          <span class="feature-icon">⬡</span>
+          <strong>Model is trained on large-scale image datasets.</strong>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">⬡</span>
+          <strong>Works on the fly.</strong>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">⬡</span>
+          <strong>Supports multiple painting style image.</strong>
+        </div>
+		<div class="feature">
+          <span class="feature-icon">⬡</span>
+          <strong>Supports multiple content image.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <span class="section-tag">!! LET'S CONNECT !!</span>
+        <h2 class="contact-title">
+          <em>The technology provides the canvas, but only your soul can provide the stroke...</em>
+        </h2>
+        <p class="contact-desc">
+          Open to opportunities in ML engineering, computer vision, and AI
+          product roles.
+        </p>
+
+        <div class="social-grid">
+          <!-- LinkedIn -->
+          <a
+            href="https://www.linkedin.com/in/smruti-rout-79902151/"
+            target="_blank"
+            rel="noopener"
+            class="social-btn"
+            aria-label="LinkedIn"
+          >
+            <span class="social-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="22"
+                height="22"
+              >
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </span>
+            <span class="social-label">LinkedIn</span>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/smruti1979"
+            target="_blank"
+            rel="noopener"
+            class="social-btn"
+            aria-label="GitHub"
+          >
+            <span class="social-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="22"
+                height="22"
+              >
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+              </svg>
+            </span>
+            <span class="social-label">GitHub</span>
+          </a>
+
+          <!-- Gmail -->
+          <a
+            href="mailto:smruti.srr@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="Email"
+          >
+            <span class="social-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="22"
+                height="22"
+              >
+                <path
+                  d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"
+                />
+              </svg>
+            </span>
+            <span class="social-label">Gmail</span>
+          </a>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 Smruti Rout. All rights reserved.</span>
+      </footer>
+    </section>
+	
+	 <!-- Added JavaScript to run the video instantly upon user interaction -->
+    <script>
+      var video = document.getElementById("gymDemoVideo");
+
+      // Function to play the video
+      function playDemoVideo() {
+        if (video) {
+          setTimeout(function() {
+            video.play();
+          }, 100);
+        }
+      }
+
+      // Function to pause the video
+      function pauseDemoVideo() {
+        if (video) {
+          video.pause();
+        }
+      }
+
+      // Automatically pause if the user manually scrolls away
+      if (video) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            // If less than 10% of the video is visible, pause it
+            if (!entry.isIntersecting && !video.paused) {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.1 }); // 0.1 means 10% visibility trigger
+
+        observer.observe(video);
+      }
+    </script>
+  </body>
+</html>
